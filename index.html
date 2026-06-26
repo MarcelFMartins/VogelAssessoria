@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vogel Assessoria Contábil e Consultoria — Escritório de contabilidade especializado em contabilidade empresarial e departamento pessoal. Segurança fiscal e conformidade para o seu negócio." />
+  <meta name="keywords" content="escritório de contabilidade, contabilidade empresarial, departamento pessoal, assessoria contábil, folha de pagamento, obrigações fiscais" />
+  <meta property="og:title" content="Vogel Assessoria Contábil e Consultoria" />
+  <meta property="og:description" content="Escritório de contabilidade com expertise em contabilidade empresarial e departamento pessoal." />
+  <meta property="og:type" content="website" />
+  <title>Vogel Assessoria Contábil e Consultoria</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+</head>
+<body>
+
+<!-- ════════════════════════════
+     NAVBAR
+════════════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+
+      <a href="#hero" class="nav-logo" aria-label="Vogel Home">
+        <img src="assets/logo.svg" alt="Vogel" class="nav-logo-img" />
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">VOGEL</span>
+          <span class="nav-logo-sub">Assessoria Contábil &amp; Consultoria</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="navigation" aria-label="Menu principal">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#areas">Atuação</a></li>
+        <li><a href="#diferenciais">Por que a Vogel</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <a href="#contato" class="btn btn-primary nav-cta">
+        Fale Conosco
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+  <a href="#servicos">Serviços</a>
+  <a href="#sobre">Sobre nós</a>
+  <a href="#areas">Áreas de Atuação</a>
+  <a href="#diferenciais">Por que a Vogel</a>
+  <a href="#contato">Contato</a>
+  <a href="#contato" style="margin-top:1rem;font-size:1rem;background:var(--blue);padding:.9rem 2.5rem;border-radius:8px;">Fale Conosco →</a>
+</div>
+
+
+<!-- ════════════════════════════
+     HERO
+════════════════════════════ -->
+<section id="hero">
+  <canvas id="hero-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;"></canvas>
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-logo-watermark" aria-hidden="true">
+    <svg viewBox="0 0 132 122" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:white;width:100%;height:auto;">
+      <path d="M3.5 7.77H12L60.5 106.77L60 121.77L3.5 7.77Z" fill="currentColor"/>
+      <path d="M18.5 11.77H26.5L60.5 80.77L60 95.77L18.5 11.77Z" fill="currentColor"/>
+      <path d="M30.33 7.59L37.5 7.77L63.75 61.45L59.67 68.91L30.33 7.59Z" fill="currentColor"/>
+      <path d="M115.5 7.77L108 7.77L60 106.77L60 121.77L115.5 7.77Z" fill="currentColor"/>
+      <path d="M132 0.77L124 0.77L66.5 119.77H74.5L132 0.77Z" fill="currentColor"/>
+      <path d="M106.5 0.77L97.5 0.77L60 80.77L60 95.77L106.5 0.77Z" fill="currentColor"/>
+      <path d="M0 0.77H34.5L38.48 9.77H4.5L0 0.77Z" fill="currentColor"/>
+      <path d="M111.5 0.77H132L127.5 9.77L107.5 8.77L111.5 0.77Z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <div class="container" style="position:relative;z-index:2;width:100%;">
+    <div class="hero-content">
+
+      <h1 class="display-xl hero-title">
+        Contabilidade que<br>
+        <span class="highlight">transforma seu negócio</span>
+      </h1>
+
+      <p class="body-lg hero-desc">
+        Escritório de contabilidade especializado em <strong style="color:rgba(255,255,255,.85);">contabilidade empresarial</strong> e <strong style="color:rgba(255,255,255,.85);">departamento pessoal</strong>. Cuidamos de toda a parte fiscal, tributária e trabalhista para você focar no que importa: crescer.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contato" class="btn btn-primary">
+          Solicitar Diagnóstico Gratuito
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#servicos" class="btn btn-outline-white">
+          Nossos serviços
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num" data-target="850" data-suffix="+">0+</div>
+          <div class="hero-stat-label">Clientes Ativos</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" data-target="18" data-suffix=" anos">0</div>
+          <div class="hero-stat-label">De Experiência</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" data-target="98" data-suffix="%">0%</div>
+          <div class="hero-stat-label">Satisfação</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" data-target="12" data-suffix="">0</div>
+          <div class="hero-stat-label">Segmentos</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     SERVIÇOS
+════════════════════════════ -->
+<section id="servicos">
+  <div class="container">
+
+    <div class="section-header">
+      <p class="eyebrow">O que fazemos</p>
+      <h2 class="display-lg reveal">Contabilidade e Departamento Pessoal completos</h2>
+      <p class="body-md reveal delay-1" style="color:var(--text-light);margin-top:1rem;">
+        Somos um escritório de contabilidade focado em duas frentes essenciais para qualquer empresa: a gestão contábil e fiscal, e toda a rotina trabalhista do departamento pessoal.
+      </p>
+    </div>
+
+    <!-- BLOCO CONTABILIDADE -->
+    <div style="margin-bottom:3rem;">
+      <div class="reveal" style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;">
+        <div style="width:4px;height:28px;background:var(--blue);border-radius:4px;"></div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--blue-dark);text-transform:uppercase;letter-spacing:.08em;">Contabilidade</h3>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card reveal delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>Escrituração Contábil</h3>
+          <p>Registro e organização de todos os lançamentos contábeis, balanços patrimoniais e demonstrações financeiras com precisão e conformidade.</p>
+        </div>
+
+        <div class="service-card reveal delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Apuração de Tributos</h3>
+          <p>Apuração mensal de impostos (IRPJ, CSLL, PIS, COFINS, ICMS, ISS) conforme o regime tributário mais vantajoso para sua empresa.</p>
+        </div>
+
+        <div class="service-card reveal delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <h3>Planejamento Tributário</h3>
+          <p>Análise do regime ideal — Simples Nacional, Lucro Presumido ou Lucro Real — para reduzir legalmente a carga tributária da sua empresa.</p>
+        </div>
+
+        <div class="service-card reveal delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Obrigações Acessórias</h3>
+          <p>Entrega de todas as declarações e obrigações digitais: SPED Contábil, ECF, ECD, DCTF, DIRF e demais exigências do fisco.</p>
+        </div>
+
+        <div class="service-card reveal delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h3>Abertura e Regularização</h3>
+          <p>Abertura de empresa, alterações contratuais e regularização de pendências junto à Receita Federal, Junta Comercial e prefeitura.</p>
+        </div>
+
+        <div class="service-card reveal delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>Relatórios Gerenciais</h3>
+          <p>DRE, fluxo de caixa, análise de rentabilidade e indicadores financeiros para você tomar decisões com segurança e clareza.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BLOCO DEPARTAMENTO PESSOAL -->
+    <div>
+      <div class="reveal" style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;">
+        <div style="width:4px;height:28px;background:var(--blue-light);border-radius:4px;"></div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--blue-dark);text-transform:uppercase;letter-spacing:.08em;">Departamento Pessoal</h3>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card reveal delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <h3>Folha de Pagamento</h3>
+          <p>Processamento mensal da folha com cálculo de salários, horas extras, adicionais, descontos e encargos com precisão e pontualidade.</p>
+        </div>
+
+        <div class="service-card reveal delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3>Admissões e Demissões</h3>
+          <p>Todo o trâmite de contratação e desligamento: registro em CTPS, exames, aviso prévio, TRCT, guias e homologação.</p>
+        </div>
+
+        <div class="service-card reveal delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>eSocial e FGTS Digital</h3>
+          <p>Transmissão de todos os eventos do eSocial, DARF de encargos, GFIP/SEFIP e FGTS Digital com conformidade total.</p>
+        </div>
+
+        <div class="service-card reveal delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </div>
+          <h3>13º Salário e Férias</h3>
+          <p>Cálculo, controle e provisão de férias e 13º salário, com emissão de recibos e gestão do calendário de vencimentos.</p>
+        </div>
+
+        <div class="service-card reveal delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 14l-4-4 4-4"/><path d="M5 10h11a4 4 0 010 8h-1"/></svg>
+          </div>
+          <h3>INSS e Encargos Sociais</h3>
+          <p>Apuração e recolhimento de INSS patronal, RAT, terceiros e demais encargos sociais, garantindo zero passivo trabalhista.</p>
+        </div>
+
+        <div class="service-card reveal delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.07 12.5 19.79 19.79 0 01.22 3.83 2 2 0 012.2 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <h3>Assessoria Trabalhista</h3>
+          <p>Orientação sobre convenções coletivas, jornada, banco de horas e procedimentos para manter sua empresa em conformidade com a CLT.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     SOBRE
+════════════════════════════ -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+
+      <div class="sobre-visual reveal-left">
+        <div class="sobre-card-cert">
+          <div class="sobre-cert-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="sobre-cert-text">
+            <div class="title">CRC Ativo</div>
+            <div class="sub">Conselho Regional de Contabilidade</div>
+          </div>
+        </div>
+        <div class="sobre-img-wrapper">
+          <div class="sobre-img-inner">
+            <img src="assets/logo.svg" alt="Vogel" class="sobre-logo-big" />
+          </div>
+        </div>
+        <div class="sobre-card-float">
+          <div class="number">850+</div>
+          <div class="label-text">Clientes satisfeitos</div>
+        </div>
+      </div>
+
+      <div class="sobre-content">
+        <p class="eyebrow">Quem somos</p>
+        <h2 class="display-lg reveal">Um escritório contábil que entende o seu negócio</h2>
+        <p class="body-md reveal delay-1">
+          A Vogel Assessoria Contábil e Consultoria é um escritório de contabilidade com mais de 18 anos de experiência, especializado em contabilidade empresarial e departamento pessoal.
+        </p>
+        <p class="body-md reveal delay-2">
+          Nossa equipe de contadores conhece a fundo as particularidades de cada segmento e entrega serviços precisos, dentro do prazo e com total conformidade com a legislação vigente — para que você se dedique exclusivamente ao crescimento da sua empresa.
+        </p>
+
+        <div class="sobre-values reveal delay-3">
+          <div class="sobre-value"><div class="sobre-value-dot"></div><span>Ética e transparência</span></div>
+          <div class="sobre-value"><div class="sobre-value-dot"></div><span>Atendimento personalizado</span></div>
+          <div class="sobre-value"><div class="sobre-value-dot"></div><span>Contadores especializados</span></div>
+          <div class="sobre-value"><div class="sobre-value-dot"></div><span>Tecnologia contábil</span></div>
+          <div class="sobre-value"><div class="sobre-value-dot"></div><span>Cumprimento de prazos</span></div>
+          <div class="sobre-value"><div class="sobre-value-dot"></div><span>Sigilo das informações</span></div>
+        </div>
+
+        <div class="reveal delay-4">
+          <a href="#contato" class="btn btn-primary">
+            Entre em contato
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     NÚMEROS
+════════════════════════════ -->
+<section id="numeros">
+  <div class="container">
+    <div class="numeros-grid">
+      <div class="numero-item reveal delay-1">
+        <div class="numero-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="numero-val" data-target="850" data-suffix="+">0+</div>
+        <div class="numero-label">Clientes Ativos</div>
+      </div>
+      <div class="numero-item reveal delay-2">
+        <div class="numero-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="numero-val" data-target="18" data-suffix="">0</div>
+        <div class="numero-label">Anos de Experiência</div>
+      </div>
+      <div class="numero-item reveal delay-3">
+        <div class="numero-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+        <div class="numero-val" data-target="98" data-suffix="%">0%</div>
+        <div class="numero-label">Satisfação</div>
+      </div>
+      <div class="numero-item reveal delay-4">
+        <div class="numero-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="numero-val" data-target="12" data-suffix="">0</div>
+        <div class="numero-label">Segmentos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     ÁREAS DE ATUAÇÃO
+════════════════════════════ -->
+<section id="areas">
+  <div class="areas-bg-logo" aria-hidden="true">
+    <svg viewBox="0 0 132 122" fill="none" style="color:white;width:100%;height:auto;">
+      <path d="M3.5 7.77H12L60.5 106.77L60 121.77L3.5 7.77Z" fill="currentColor"/>
+      <path d="M18.5 11.77H26.5L60.5 80.77L60 95.77L18.5 11.77Z" fill="currentColor"/>
+      <path d="M30.33 7.59L37.5 7.77L63.75 61.45L59.67 68.91L30.33 7.59Z" fill="currentColor"/>
+      <path d="M115.5 7.77L108 7.77L60 106.77L60 121.77L115.5 7.77Z" fill="currentColor"/>
+      <path d="M132 0.77L124 0.77L66.5 119.77H74.5L132 0.77Z" fill="currentColor"/>
+      <path d="M106.5 0.77L97.5 0.77L60 80.77L60 95.77L106.5 0.77Z" fill="currentColor"/>
+      <path d="M0 0.77H34.5L38.48 9.77H4.5L0 0.77Z" fill="currentColor"/>
+      <path d="M111.5 0.77H132L127.5 9.77L107.5 8.77L111.5 0.77Z" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="areas-header">
+      <p class="eyebrow">Segmentos atendidos</p>
+      <h2 class="display-lg reveal">Contabilidade para todos os segmentos</h2>
+      <p class="body-md reveal delay-1">Experiência diversificada para entender as particularidades fiscais e trabalhistas de cada setor.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-card reveal delay-1">
+        <div class="area-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h4>Comércio</h4>
+        <p>Varejo físico e e-commerce, ICMS, substituição tributária e controle de estoque.</p>
+      </div>
+      <div class="area-card reveal delay-2">
+        <div class="area-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h4>Prestadores de Serviço</h4>
+        <p>ISS, Simples Nacional e regimes tributários específicos para empresas de serviço.</p>
+      </div>
+      <div class="area-card reveal delay-3">
+        <div class="area-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+        <h4>Indústria</h4>
+        <p>Custos industriais, IPI, ICMS e incentivos fiscais para o setor manufatureiro.</p>
+      </div>
+      <div class="area-card reveal delay-4">
+        <div class="area-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <h4>Construção Civil</h4>
+        <p>RET, SPE e todas as complexidades fiscais do setor de construção e incorporação.</p>
+      </div>
+      <div class="area-card reveal delay-1">
+        <div class="area-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <h4>Saúde</h4>
+        <p>Clínicas, consultórios e farmácias com tratamento tributário especializado.</p>
+      </div>
+      <div class="area-card reveal delay-2">
+        <div class="area-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+        <h4>Agronegócio</h4>
+        <p>Benefícios rurais, ITR, Funrural e planejamento para produtores e cooperativas.</p>
+      </div>
+      <div class="area-card reveal delay-3">
+        <div class="area-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h4>Tecnologia</h4>
+        <p>Lei do bem, incentivos à inovação e estruturas para startups em crescimento.</p>
+      </div>
+      <div class="area-card reveal delay-4">
+        <div class="area-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+        <h4>Holding Familiar</h4>
+        <p>Estruturação de holdings, planejamento sucessório e proteção patrimonial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     POR QUE A VOGEL
+════════════════════════════ -->
+<section id="diferenciais">
+  <div class="container">
+    <div class="diferenciais-grid">
+
+      <div class="diferenciais-left">
+        <p class="eyebrow reveal">Por que nos escolher</p>
+        <h2 class="display-lg reveal delay-1">O que nos torna diferentes</h2>
+        <p class="body-md reveal delay-2" style="color:var(--text-light);margin-bottom:2rem;">
+          Não somos só um escritório contábil. Somos parceiros de negócio comprometidos com a saúde financeira e a conformidade da sua empresa.
+        </p>
+        <div class="diferenciais-list">
+          <div class="diferencial-item reveal delay-2">
+            <div class="diferencial-num">01</div>
+            <div class="diferencial-body">
+              <h4>Contador dedicado ao seu negócio</h4>
+              <p>Cada cliente tem um contador responsável que conhece sua empresa a fundo e está sempre disponível para tirar dúvidas.</p>
+            </div>
+          </div>
+          <div class="diferencial-item reveal delay-3">
+            <div class="diferencial-num">02</div>
+            <div class="diferencial-body">
+              <h4>Tecnologia e envio digital</h4>
+              <p>Plataforma digital para envio de documentos, acesso a relatórios e comunicação ágil — sem burocracia em papel.</p>
+            </div>
+          </div>
+          <div class="diferencial-item reveal delay-4">
+            <div class="diferencial-num">03</div>
+            <div class="diferencial-body">
+              <h4>Proatividade fiscal</h4>
+              <p>Monitoramos mudanças na legislação para alertar sua empresa antes que mudanças gerem riscos ou multas.</p>
+            </div>
+          </div>
+          <div class="diferencial-item reveal delay-5">
+            <div class="diferencial-num">04</div>
+            <div class="diferencial-body">
+              <h4>Zero atraso em obrigações</h4>
+              <p>Controle rigoroso de prazos fiscais e trabalhistas para que sua empresa nunca pague multas por atraso.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="depoimentos-col">
+        <div class="depoimento-card featured reveal delay-2">
+          <div class="depoimento-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="depoimento-quote">"A Vogel transformou nossa gestão contábil. Reduzimos significativamente nossa carga tributária no primeiro ano e hoje temos total segurança nas obrigações fiscais."</p>
+          <div class="depoimento-autor">
+            <div class="depoimento-avatar">RS</div>
+            <div>
+              <div class="depoimento-nome">Roberto Silva</div>
+              <div class="depoimento-empresa">Diretor · Grupo Meridian</div>
+            </div>
+          </div>
+        </div>
+        <div class="depoimento-card reveal delay-3">
+          <div class="depoimento-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="depoimento-quote">"O departamento pessoal da Vogel é impecável. Folha no prazo, eSocial em dia e sempre nos avisam antecipadamente de qualquer mudança na legislação trabalhista."</p>
+          <div class="depoimento-autor">
+            <div class="depoimento-avatar" style="background:var(--blue-light);">AC</div>
+            <div>
+              <div class="depoimento-nome">Ana Carolina</div>
+              <div class="depoimento-empresa">CEO · Clínica Vitalize</div>
+            </div>
+          </div>
+        </div>
+        <div class="depoimento-card reveal delay-4">
+          <div class="depoimento-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="depoimento-quote">"Finalmente encontrei um escritório contábil que entende as especificidades do agronegócio. Atendimento ágil, competente e sempre disponível."</p>
+          <div class="depoimento-autor">
+            <div class="depoimento-avatar" style="background:var(--blue-mid);">MO</div>
+            <div>
+              <div class="depoimento-nome">Marcos Oliveira</div>
+              <div class="depoimento-empresa">Produtor Rural · Fazenda Esperança</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     PROCESSO
+════════════════════════════ -->
+<section id="processo">
+  <div class="container">
+    <div class="processo-header">
+      <p class="eyebrow reveal" style="justify-content:center;">Como funciona</p>
+      <h2 class="display-md reveal delay-1" style="color:var(--blue-dark);text-align:center;">Do primeiro contato ao resultado: nosso processo</h2>
+    </div>
+    <div class="processo-steps">
+      <div class="processo-step reveal delay-1">
+        <div class="step-circle">01</div>
+        <div class="step-title">Diagnóstico</div>
+        <div class="step-desc">Análise da situação fiscal e trabalhista da sua empresa, sem custo</div>
+      </div>
+      <div class="processo-step reveal delay-2">
+        <div class="step-circle">02</div>
+        <div class="step-title">Proposta</div>
+        <div class="step-desc">Soluções e preços transparentes, personalizados para o seu perfil</div>
+      </div>
+      <div class="processo-step reveal delay-3">
+        <div class="step-circle">03</div>
+        <div class="step-title">Migração</div>
+        <div class="step-desc">Transição segura de todos os documentos e obrigações em aberto</div>
+      </div>
+      <div class="processo-step reveal delay-4">
+        <div class="step-circle">04</div>
+        <div class="step-title">Execução</div>
+        <div class="step-desc">Contabilidade e DP completos com relatórios e suporte contínuo</div>
+      </div>
+      <div class="processo-step reveal delay-5">
+        <div class="step-circle">✓</div>
+        <div class="step-title">Resultado</div>
+        <div class="step-desc">Empresa em dia, sem multas e com mais lucro no bolso</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     CTA BANNER
+════════════════════════════ -->
+<section id="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2 class="display-md reveal">Pronto para simplificar a contabilidade da sua empresa?</h2>
+        <p class="body-lg reveal delay-1">Solicite um diagnóstico gratuito e veja como a Vogel pode colocar sua empresa em dia e ainda reduzir impostos.</p>
+      </div>
+      <div class="cta-actions reveal delay-2">
+        <a href="https://wa.me/5500000000000" class="cta-phone" target="_blank" rel="noopener">
+          <svg style="width:22px;height:22px;fill:rgba(255,255,255,.6);" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          (00) 00000-0000
+        </a>
+        <a href="#contato" class="btn btn-primary">
+          Diagnóstico Gratuito
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     CONTATO
+════════════════════════════ -->
+<section id="contato">
+  <div class="container">
+    <div class="contato-grid">
+
+      <div class="contato-info">
+        <p class="eyebrow reveal">Fale conosco</p>
+        <h2 class="display-md reveal delay-1">Vamos conversar sobre a sua empresa</h2>
+        <p class="body-md reveal delay-2">Preencha o formulário ou entre em contato diretamente. Respondemos em até 24 horas úteis.</p>
+        <div class="contato-items">
+          <div class="contato-item reveal delay-2">
+            <div class="contato-item-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <div class="contato-item-title">Endereço</div>
+              <div class="contato-item-value">Rua das Araucárias, 420 — Centro<br>União da Vitória, PR · CEP 84600-000</div>
+            </div>
+          </div>
+          <div class="contato-item reveal delay-3">
+            <div class="contato-item-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12.5 19.79 19.79 0 01.22 3.83 2 2 0 012.2 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div>
+              <div class="contato-item-title">Telefone / WhatsApp</div>
+              <div class="contato-item-value">(00) 00000-0000</div>
+            </div>
+          </div>
+          <div class="contato-item reveal delay-4">
+            <div class="contato-item-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <div class="contato-item-title">E-mail</div>
+              <div class="contato-item-value">contato@vogelassessoria.com.br</div>
+            </div>
+          </div>
+          <div class="contato-item reveal delay-5">
+            <div class="contato-item-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div>
+              <div class="contato-item-title">Atendimento</div>
+              <div class="contato-item-value">Segunda a Sexta · 8h às 18h</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contato-form reveal delay-2">
+        <div class="form-title">Solicite um diagnóstico gratuito</div>
+        <form novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome completo *</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nome da empresa" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" placeholder="seu@email.com.br" required />
+            </div>
+            <div class="form-group">
+              <label for="telefone">WhatsApp</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="servico">Serviço de interesse</label>
+            <select id="servico" name="servico">
+              <option value="">Selecione...</option>
+              <option>Contabilidade Empresarial</option>
+              <option>Departamento Pessoal</option>
+              <option>Planejamento Tributário</option>
+              <option>Abertura de Empresa</option>
+              <option>Troca de Contador</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensagem">Mensagem *</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Fale um pouco sobre sua empresa e o que precisa..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            Enviar Mensagem
+            <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="white" stroke-width="2" fill="none"/></svg>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     FOOTER
+════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <img src="assets/logo.svg" alt="Vogel" class="footer-logo-svg" />
+          <div>
+            <div class="footer-brand-name">VOGEL</div>
+            <div class="footer-brand-sub">Assessoria Contábil &amp; Consultoria</div>
+          </div>
+        </div>
+        <p class="footer-desc">Escritório de contabilidade especializado em contabilidade empresarial e departamento pessoal para empresas de todos os segmentos.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Contabilidade</h5>
+        <ul>
+          <li><a href="#servicos">Escrituração Contábil</a></li>
+          <li><a href="#servicos">Apuração de Tributos</a></li>
+          <li><a href="#servicos">Planejamento Tributário</a></li>
+          <li><a href="#servicos">Obrigações Acessórias</a></li>
+          <li><a href="#servicos">Relatórios Gerenciais</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Dep. Pessoal</h5>
+        <ul>
+          <li><a href="#servicos">Folha de Pagamento</a></li>
+          <li><a href="#servicos">Admissões e Demissões</a></li>
+          <li><a href="#servicos">eSocial e FGTS Digital</a></li>
+          <li><a href="#servicos">13º e Férias</a></li>
+          <li><a href="#servicos">INSS e Encargos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contato</h5>
+        <ul>
+          <li><a href="tel:00000000000">(00) 00000-0000</a></li>
+          <li><a href="mailto:contato@vogelassessoria.com.br">contato@vogelassessoria.com.br</a></li>
+          <li><a href="#">União da Vitória, PR</a></li>
+          <li><a href="#">Seg–Sex · 8h às 18h</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Vogel Assessoria Contábil e Consultoria. Todos os direitos reservados.</p>
+      <p class="footer-crc">CRC · CNPJ 00.000.000/0001-00</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══ FLOATING BUTTONS ═══ -->
+<a href="https://wa.me/5500000000000" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<button class="back-top" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

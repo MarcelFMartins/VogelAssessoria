@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openMenu() {
     mobileMenu.classList.add('open');
+    navbar.classList.add('menu-open');
     hamburger.classList.add('active');
     hamburger.setAttribute('aria-expanded', 'true');
     hamburger.setAttribute('aria-label', 'Fechar menu');
@@ -32,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeMenu() {
     mobileMenu.classList.remove('open');
+    navbar.classList.remove('menu-open');
     hamburger.classList.remove('active');
     hamburger.setAttribute('aria-expanded', 'false');
     hamburger.setAttribute('aria-label', 'Abrir menu');

@@ -107,21 +107,88 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ─── FORM SUBMIT ───────────────────────────────── */
-  const form = document.querySelector('.contato-form form');
-  form?.addEventListener('submit', e => {
+  const form = document.querySelector('#contact-form');
+  form?.addEventListener('submit', async e => {
     e.preventDefault();
+
     const btn = form.querySelector('.form-submit');
+    const status = form.querySelector('.form-status');
     const orig = btn.innerHTML;
-    btn.innerHTML = `<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:white;fill:none;stroke-width:2.5"><polyline points="20 6 9 17 4 12"/></svg> Mensagem enviada!`;
-    btn.style.background = '#27ae60';
+    const data = new FormData(form);
+    const accessKey = data.get('access_key');
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    if (!accessKey || accessKey === 'COLE_SUA_ACCESS_KEY_AQUI') {
+      status.textContent = 'Configure a chave do Web3Forms antes de publicar.';
+      status.className = 'form-status error';
+      return;
+    }
+
+    btn.innerHTML = 'Enviando...';
     btn.disabled = true;
-    setTimeout(() => {
-      btn.innerHTML = orig;
-      btn.style.background = '';
-      btn.disabled = false;
+    status.textContent = '';
+    status.className = 'form-status';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' }
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Nao foi possivel enviar a mensagem.');
+      }
+
+      const autoMessageQueued = await sendAutoMessageLead(form, data);
+
+      btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:white;fill:none;stroke-width:2.5"><polyline points="20 6 9 17 4 12"/></svg> Mensagem enviada!';
+      btn.style.background = '#27ae60';
+      status.textContent = autoMessageQueued
+        ? 'Recebemos sua mensagem. Em instantes voce tambem recebera uma confirmacao no WhatsApp informado.'
+        : 'Recebemos sua mensagem. A equipe da Vogel vai retornar em breve.';
+      status.className = 'form-status success';
       form.reset();
-    }, 3500);
+    } catch (err) {
+      status.textContent = 'Nao foi possivel enviar agora. Tente novamente ou chame pelo WhatsApp.';
+      status.className = 'form-status error';
+    } finally {
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3500);
+    }
   });
+
+  async function sendAutoMessageLead(form, data) {
+    const webhookUrl = form.dataset.autoMessageWebhook;
+    if (!webhookUrl) return false;
+
+    try {
+      await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome: data.get('nome'),
+          empresa: data.get('empresa'),
+          email: data.get('email'),
+          telefone: data.get('telefone'),
+          servico: data.get('servico'),
+          mensagem: data.get('mensagem'),
+          respostaAutomatica: 'Ola! Recebemos seu contato pelo site da Vogel. Nossa equipe vai analisar suas informacoes e retornar em breve.'
+        })
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
 
   /* ─── PARALLAX WATERMARK ─────────────────────────── */
   const watermark = document.querySelector('.hero-logo-watermark');

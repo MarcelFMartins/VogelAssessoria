@@ -1,0 +1,33 @@
+# Ambiente LOCAL de desenvolvimento/teste (no Dokploy use o Dockerfile + banco existente).
+# Uso: docker compose up --build  →  http://localhost:3000  e  http://localhost:3000/admin
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: vogel_rh
+      POSTGRES_PASSWORD: vogel_rh_local
+      POSTGRES_DB: vogel_rh
+    volumes:
+      - vogel_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vogel_rh"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      COOKIE_SECURE: "false"
+      PUBLIC_URL: http://localhost:3000
+      DATABASE_URL: postgres://vogel_rh:vogel_rh_local@db:5432/vogel_rh
+      JWT_SECRET: troque-esta-chave-local-por-uma-com-mais-de-32-caracteres
+      ADMIN_NAME: Admin
+      ADMIN_EMAIL: admin@local.test
+      ADMIN_PASSWORD: admin-local-123
+volumes:
+  vogel_db:

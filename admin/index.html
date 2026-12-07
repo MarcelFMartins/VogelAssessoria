@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1a2d4a" />
+  <title>Vogel RH · Painel</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="/admin/css/admin.css" />
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="login" hidden>
+  <form class="login-card" id="login-form" novalidate>
+    <div class="login-brand">
+      <img src="/assets/logo.svg" alt="" />
+      <div><strong>VOGEL</strong><span>Recursos Humanos</span></div>
+    </div>
+    <h1>Acessar o painel</h1>
+    <p class="sub">Área restrita à gestão da Vogel.</p>
+    <div class="stack" style="gap:.9rem">
+      <div class="field"><label for="l-email">E-mail</label><input class="input" id="l-email" type="email" autocomplete="username" required /></div>
+      <div class="field"><label for="l-pass">Senha</label><input class="input" id="l-pass" type="password" autocomplete="current-password" required /></div>
+      <button class="btn btn-primary" type="submit" style="min-height:46px">Entrar</button>
+    </div>
+    <p class="login-error" id="login-error" role="alert"></p>
+  </form>
+</section>
+
+<!-- APP -->
+<div class="app" id="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <img src="/assets/logo.svg" alt="" />
+      <div><strong>VOGEL</strong><span>Recursos Humanos</span></div>
+    </div>
+    <nav class="sb-nav" id="sb-nav" aria-label="Menu do painel"></nav>
+    <div class="sb-user">
+      <span id="sb-avatar"></span>
+      <div class="sb-user-info"><strong id="sb-name"></strong><span>Master</span></div>
+      <button class="sb-logout" id="logout" title="Sair" aria-label="Sair"></button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu"></button>
+      <h1 id="page-title">Painel</h1>
+      <div id="top-actions" class="row"></div>
+    </header>
+    <main class="content" id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<script src="/js/disc-core.js"></script>
+<script src="/admin/js/charts.js"></script>
+<script src="/admin/js/core.js"></script>
+<script src="/admin/js/analysis.js"></script>
+<script src="/admin/js/pdfviewer.js"></script>
+<script src="/admin/js/app.js"></script>
+</body>
+</html>

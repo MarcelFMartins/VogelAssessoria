@@ -333,6 +333,7 @@ ul { list-style: none; }
 .mobile-menu.open a:nth-child(4) { opacity:1; transform:none; transition-delay:.29s; }
 .mobile-menu.open a:nth-child(5) { opacity:1; transform:none; transition-delay:.36s; }
 .mobile-menu.open a:nth-child(6) { opacity:1; transform:none; transition-delay:.43s; }
+.mobile-menu.open a:nth-child(7) { opacity:1; transform:none; transition-delay:.50s; }
 .mobile-menu a:hover { color: rgba(255,255,255,0.55); }
 
 
@@ -945,6 +946,16 @@ ul { list-style: none; }
 
 /* ─── RESPONSIVE ─────────────────────────────────── */
 
+/* ── Navbar: 7 itens não cabem abaixo de 1180px → menu hambúrguer ─── */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1180px) {
+  .nav-links { gap: 1.5rem; }
+}
+@media (max-width: 1080px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+}
+
 /* ── 1100px ─── */
 @media (max-width: 1100px) {
   .services-grid { grid-template-columns: repeat(2, 1fr); }
@@ -957,6 +968,7 @@ ul { list-style: none; }
 
 /* ── 900px ─── */
 @media (max-width: 900px) {
+
   .sobre-grid { grid-template-columns: 1fr; gap: 3rem; }
   .sobre-card-float, .sobre-card-cert { display: none; }
   .sobre-pmv-visual { margin: 0; padding: 1.75rem 1.5rem; }

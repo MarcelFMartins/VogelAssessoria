@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Trabalhe na Vogel Assessoria Contábil e Consultoria. Envie seu currículo e participe do nosso processo seletivo." />
+  <meta property="og:title" content="Trabalhe Conosco · Vogel Assessoria Contábil" />
+  <meta property="og:description" content="Envie seu currículo e faça parte da equipe Vogel." />
+  <meta name="theme-color" content="#1a2d4a" />
+  <!-- Endereço da API. Vazio = mesmo domínio do site. -->
+  <meta name="vogel-api" content="" />
+  <title>Trabalhe Conosco · Vogel Assessoria Contábil e Consultoria</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/carreiras.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+</head>
+<body class="tc-body">
+
+<header class="tc-header">
+  <div class="container tc-header-inner">
+    <a href="index.html" class="tc-brand" aria-label="Vogel — página inicial">
+      <img src="assets/logo.svg" alt="" class="tc-brand-logo" />
+      <span class="tc-brand-text">
+        <span class="tc-brand-name">VOGEL</span>
+        <span class="tc-brand-sub">Assessoria Contábil &amp; Consultoria</span>
+      </span>
+    </a>
+    <a href="index.html" class="tc-back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>Voltar ao site</span>
+    </a>
+  </div>
+</header>
+
+<main class="tc-main">
+  <div class="container tc-container">
+
+    <section class="tc-intro">
+      <p class="eyebrow">Trabalhe conosco</p>
+      <h1 class="tc-title">Faça parte da equipe Vogel</h1>
+      <p class="tc-lead">Envie seus dados e currículo. Em seguida, você responderá a um breve questionário de perfil comportamental — leva de 5 a 10 minutos.</p>
+      <ol class="tc-steps" aria-label="Etapas da candidatura">
+        <li class="is-active" data-step="1"><span>1</span>Seus dados</li>
+        <li data-step="2"><span>2</span>Questionário</li>
+        <li data-step="3"><span>3</span>Pronto!</li>
+      </ol>
+    </section>
+
+    <div id="resume-banner" class="tc-resume-banner" hidden>
+      <div>
+        <strong>Você tem um questionário em andamento.</strong>
+        <span>Continue de onde parou — suas respostas ficaram salvas neste aparelho.</span>
+      </div>
+      <button type="button" class="tc-btn tc-btn-primary" id="resume-test">Continuar questionário</button>
+    </div>
+
+    <section class="tc-card" id="apply-card" aria-labelledby="form-title">
+      <h2 id="form-title" class="tc-card-title">Envie sua candidatura</h2>
+      <p class="tc-card-sub" id="job-title-line">Todos os campos são obrigatórios.</p>
+
+      <form id="apply-form" novalidate>
+        <div class="tc-field">
+          <label for="f-name">Nome completo</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="160" placeholder="Digite seu nome completo" required />
+          <p class="tc-error" data-for="name"></p>
+        </div>
+
+        <div class="tc-row">
+          <div class="tc-field">
+            <label for="f-phone">Celular / WhatsApp</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="(00) 00000-0000" required />
+            <p class="tc-error" data-for="phone"></p>
+          </div>
+          <div class="tc-field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="190" placeholder="seu@email.com" required />
+            <p class="tc-error" data-for="email"></p>
+          </div>
+        </div>
+
+        <div class="tc-field">
+          <span class="tc-label" id="resume-label">Currículo <small>(somente PDF, até <span id="max-mb">10</span> MB)</small></span>
+          <label class="tc-drop" id="dropzone" for="f-resume">
+            <input id="f-resume" name="resume" type="file" accept="application/pdf,.pdf" aria-labelledby="resume-label" required />
+            <span class="tc-drop-empty">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6M9 15l3-3 3 3"/></svg>
+              <span class="tc-drop-title"><span class="tc-only-desktop">Arraste o PDF aqui ou </span><u>toque para escolher</u></span>
+              <span class="tc-drop-hint">Formato aceito: .pdf</span>
+            </span>
+            <span class="tc-drop-file" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span class="tc-file-meta"><strong id="file-name"></strong><small id="file-size"></small></span>
+              <button type="button" class="tc-file-remove" id="file-remove" aria-label="Remover arquivo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </span>
+          </label>
+          <p class="tc-error" data-for="resume"></p>
+        </div>
+
+        <input type="text" name="website" class="tc-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <label class="tc-check">
+          <input type="checkbox" name="consent" id="f-consent" required />
+          <span>Autorizo a Vogel Assessoria Contábil a armazenar e utilizar meus dados e currículo exclusivamente para fins de recrutamento e seleção, conforme a LGPD.</span>
+        </label>
+        <p class="tc-error" data-for="consent"></p>
+
+        <div class="tc-turnstile-wrap">
+          <div id="turnstile"></div>
+          <p class="tc-error" data-for="turnstile"></p>
+        </div>
+
+        <button type="submit" class="tc-btn tc-btn-primary tc-submit" id="submit-btn">
+          <span class="tc-submit-label">Enviar candidatura</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="tc-upload-progress" id="upload-progress" hidden><span></span></div>
+        <p class="tc-form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="tc-card tc-done" id="done-card" hidden>
+      <div class="tc-done-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2 class="tc-card-title" id="done-title">Candidatura recebida!</h2>
+      <p class="tc-card-sub" id="done-text">Obrigado pelo interesse em fazer parte da Vogel.</p>
+      <button type="button" class="tc-btn tc-btn-primary" id="open-test" hidden>Responder questionário</button>
+      <a href="index.html" class="tc-btn tc-btn-ghost" id="done-back">Voltar ao site</a>
+    </section>
+
+    <p class="tc-privacy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      Seus dados são tratados com sigilo e utilizados somente neste processo seletivo.
+    </p>
+  </div>
+</main>
+
+<footer class="tc-footer">
+  <div class="container">© <span id="year">2026</span> Vogel Assessoria Contábil e Consultoria · CNPJ 32.395.066/0001-14</div>
+</footer>
+
+<!-- ═══ MODAL DO QUESTIONÁRIO DISC ═══ -->
+<div class="disc-modal" id="disc-modal" role="dialog" aria-modal="true" aria-labelledby="disc-title" hidden>
+  <div class="disc-backdrop"></div>
+  <div class="disc-dialog" tabindex="-1">
+    <header class="disc-head">
+      <div class="disc-head-text">
+        <span class="disc-kicker">Vogel · Processo seletivo</span>
+        <h2 id="disc-title">Perfil comportamental</h2>
+      </div>
+      <button type="button" class="disc-close" id="disc-close" aria-label="Fechar questionário">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="disc-progress" aria-hidden="true"><span id="disc-bar"></span></div>
+    <div class="disc-body" id="disc-body" aria-live="polite"></div>
+    <footer class="disc-foot" id="disc-foot">
+      <button type="button" class="tc-btn tc-btn-ghost" id="disc-prev">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Voltar</span>
+      </button>
+      <span class="disc-counter" id="disc-counter"></span>
+      <button type="button" class="tc-btn tc-btn-primary" id="disc-next">
+        <span>Próxima</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </footer>
+
+    <div class="disc-confirm" id="disc-confirm" hidden>
+      <div class="disc-confirm-box" role="alertdialog" aria-labelledby="confirm-title">
+        <h3 id="confirm-title">Sair do questionário?</h3>
+        <p>Suas respostas ficam salvas neste aparelho. Você pode continuar depois por esta mesma página.</p>
+        <div class="disc-confirm-actions">
+          <button type="button" class="tc-btn tc-btn-ghost" id="confirm-stay">Continuar respondendo</button>
+          <button type="button" class="tc-btn tc-btn-danger" id="confirm-leave">Sair</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/disc-core.js"></script>
+<script src="js/carreiras.js"></script>
+</body>
+</html>

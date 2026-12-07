@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Relatório DISC · Vogel</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Inter:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="/admin/css/report.css" />
+</head>
+<body>
+  <div class="r-toolbar">
+    <a href="/admin/" id="back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="lbl">Voltar ao painel</span></a>
+    <span class="seg"><a id="t-ger" href="#">Gerencial</a><a id="t-dev" href="#">Devolutiva</a></span>
+    <span class="sp"></span>
+    <button class="primary" id="print"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Baixar PDF</button>
+    <span class="r-hint">Na janela de impressão, escolha “Salvar como PDF”. No celular: Compartilhar → Imprimir → Salvar PDF.</span>
+  </div>
+  <main id="doc"><div class="r-loading">Carregando relatório…</div></main>
+
+  <script src="/js/disc-core.js"></script>
+  <script src="/admin/js/charts.js"></script>
+  <script src="/admin/js/core.js"></script>
+  <script src="/admin/js/analysis.js"></script>
+  <script src="/admin/js/relatorio.js"></script>
+</body>
+</html>

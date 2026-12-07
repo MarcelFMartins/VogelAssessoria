@@ -1,0 +1,29 @@
+{
+  "name": "vogel-rh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vogel Assessoria — Trabalhe Conosco, teste DISC e painel de RH",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "create-admin": "node src/cli/create-admin.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "knex": "^3.3.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.1",
+    "pdfjs-dist": "^4.10.38",
+    "pg": "^8.23.1"
+  }
+}

@@ -47,7 +47,10 @@ As variáveis estão documentadas em `.env.example`. Sem as chaves do Turnstile,
 
 ## Deploy
 
-Veja **[DEPLOY_DOKPLOY.md](DEPLOY_DOKPLOY.md)**.
+- **Site estático (Vercel, branch `main`)**: `/`, `/trabalhe-conosco`. O `vercel.json` redireciona `/admin` para o backend, e o `.vercelignore` impede que `server/` e `admin/` sejam publicados.
+- **Backend (Dokploy, `rh.vogelassessoria.com`)**: API, painel e relatórios. O formulário da Vercel chama a API por CORS (`ALLOWED_ORIGINS`).
+
+O passo a passo e o prompt para a IA com MCP do Dokploy estão em **[DEPLOY_DOKPLOY.md](DEPLOY_DOKPLOY.md)**.
 
 ## Segurança
 

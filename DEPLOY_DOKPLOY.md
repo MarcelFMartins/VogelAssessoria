@@ -1,166 +1,176 @@
-# Deploy no Dokploy — prompt para o agente
+# Deploy: backend no Dokploy + site na Vercel
 
-Copie **tudo o que está dentro do bloco abaixo** e cole numa sessão do Claude que tenha o **MCP do Dokploy** conectado.
-Antes, preencha os campos marcados com `⟨…⟩` (ou deixe-os em branco: o agente perguntará).
+## Arquitetura
 
-> Não cole senhas no chat. O agente gera o `JWT_SECRET` e a senha do banco sozinho. Informe só o e-mail do admin. A senha inicial do admin pode ser gerada pelo agente; troque-a depois em **Minha conta**.
+```
+Vercel  (vogelassessoria.com, branch main)
+ ├─ /                    site institucional (estático)
+ ├─ /trabalhe-conosco    formulário + teste DISC → chama a API em rh.vogelassessoria.com (CORS)
+ └─ /admin               redireciona para https://rh.vogelassessoria.com/admin/
 
----
+Dokploy (rh.vogelassessoria.com, container Node a partir do Dockerfile)
+ ├─ /api/public/*        recebe candidaturas, currículos e respostas do DISC
+ ├─ /api/admin/*         API do painel (cookie de sessão, mesmo domínio do painel)
+ ├─ /admin               painel de RH + relatórios
+ └─ banco                compose PostgreSQL/MySQL já existente no projeto (banco "vogel_rh")
+```
+
+- **Vercel**: publica só os arquivos estáticos. O `.vercelignore` tira `server/`, `admin/` e os arquivos de deploy, e o `vercel.json` cuida das URLs limpas e do redirecionamento de `/admin`.
+- **Endereço da API**: o subdomínio `rh.vogelassessoria.com` está definido em dois lugares. Um é a meta `vogel-api` em `trabalhe-conosco.html`, o outro é o `vercel.json`. Se quiser outro subdomínio, troque nos dois.
+
+## O que você faz antes (fora do Dokploy)
+
+1. **DNS do subdomínio** (Cloudflare ou onde estiver o DNS): crie um registro `A` para `rh` apontando para o IP da VPS. Se usar o proxy laranja da Cloudflare, deixe o SSL em *Full (strict)*.
+2. **Cloudflare Turnstile**: em dash.cloudflare.com, vá em **Turnstile → Add widget**, modo *Managed*. Em hostnames, coloque `vogelassessoria.com`, `www.vogelassessoria.com` e `rh.vogelassessoria.com`. Guarde a Site Key e a Secret Key.
+3. **Vercel**: confira se a *Production Branch* do projeto é `main`. Ela já publica sozinha a cada push.
+
+## Prompt para a IA com o MCP do Dokploy
+
+Copie o bloco abaixo e cole numa sessão do Claude com o MCP do Dokploy conectado. Antes, preencha os campos `⟨…⟩`.
+
+> Não cole senhas no chat. O agente gera a senha do banco, o `JWT_SECRET` e a senha inicial do admin. As chaves do Turnstile, informe só quando ele pedir.
 
 ```text
-Você vai publicar o sistema "Vogel RH" (site institucional + página Trabalhe Conosco + teste DISC +
-painel administrativo de RH) na minha VPS usando EXCLUSIVAMENTE as ferramentas do MCP do Dokploy.
-Trabalhe de forma autônoma, mas siga as regras de segurança no fim deste texto.
+Você vai publicar o BACKEND do sistema "Vogel RH" (API + painel administrativo de RH) na minha VPS
+usando as ferramentas do MCP do Dokploy. O site público já está na Vercel e vai chamar essa API.
+Trabalhe de forma autônoma, mas siga as REGRAS DE SEGURANÇA do fim.
 
 DADOS
-- Repositório GitHub: MarcelFMartins/VogelAssessoria
-- Branch: ⟨main ou claude/loving-archimedes-dupn1r⟩
-- Domínio público do site: ⟨vogelassessoria.com.br⟩  (pode haver também ⟨www.vogelassessoria.com.br⟩)
-- Projeto do Dokploy onde está o banco: ⟨nome do projeto⟩
-- E-mail do primeiro usuário master do painel: ⟨email⟩
-- Nome do primeiro usuário master: ⟨Marcel⟩
-- Chaves do Cloudflare Turnstile: vou informar quando você pedir (Site Key e Secret Key)
+- Repositório GitHub: MarcelFMartins/VogelAssessoria — branch: main
+- Domínio do backend (API + painel): rh.vogelassessoria.com
+- Site público (Vercel): https://vogelassessoria.com e https://www.vogelassessoria.com
+- Projeto do Dokploy onde está o banco (um serviço compose): ⟨nome do projeto⟩
+- Primeiro usuário master do painel: nome ⟨Marcel⟩, e-mail ⟨email⟩
+- Chaves do Cloudflare Turnstile: peça para mim quando chegar o momento
 
-SOBRE A APLICAÇÃO (leia antes de começar)
-- É um único container Node 22 construído pelo "Dockerfile" na raiz do repositório (build context ".").
-- Escuta na porta 3000. Health check: GET /api/health → {"ok":true} (testa também o banco).
-- Rotas: "/" (site), "/trabalhe-conosco" (formulário + teste DISC), "/admin" (painel de RH).
-- Os currículos em PDF são gravados DENTRO do banco de dados: a aplicação não precisa de volume.
-- Na primeira subida a aplicação cria as tabelas sozinha. Se o banco "vogel_rh" não existir, ela tenta
-  criá-lo (CREATE DATABASE) com o usuário informado. Para isso o usuário precisa ter essa permissão.
+SOBRE A APLICAÇÃO
+- Um único container Node 22, construído pelo "Dockerfile" na raiz do repositório (contexto ".").
+- Porta 3000. Health check: GET /api/health → {"ok":true} (também testa o banco).
+- Currículos em PDF ficam DENTRO do banco: a aplicação não precisa de volume.
+- Na primeira subida cria as tabelas sozinha. Se o banco "vogel_rh" não existir, tenta criá-lo
+  (CREATE DATABASE) com o usuário informado na URL.
 - Aceita PostgreSQL (postgres://…) ou MySQL/MariaDB (mysql://…). O driver é escolhido pelo
   prefixo da DATABASE_URL.
-- Variáveis de ambiente usadas:
-    NODE_ENV=production
-    PORT=3000
-    TRUST_PROXY=1
-    PUBLIC_URL=https://⟨domínio⟩
-    DATABASE_URL=⟨ver passo 3⟩
-    JWT_SECRET=⟨96 caracteres hexadecimais aleatórios, gerados por você⟩
-    ADMIN_NAME=⟨nome⟩
-    ADMIN_EMAIL=⟨email⟩
-    ADMIN_PASSWORD=⟨senha forte gerada por você, mínimo 12 caracteres⟩
-    TURNSTILE_SITE_KEY=⟨pedir ao usuário⟩
-    TURNSTILE_SECRET_KEY=⟨pedir ao usuário⟩
-    JOB_TITLE=Auxiliar Administrativo
-    MAX_UPLOAD_MB=10
-  Opcionais: DB_SSL=true (só se o banco exigir SSL); DB_AUTO_CREATE=false (desliga a criação
-  automática do banco); SESSION_HOURS=12.
+
+VARIÁVEIS DE AMBIENTE DA APLICAÇÃO
+  NODE_ENV=production
+  PORT=3000
+  TRUST_PROXY=1
+  PUBLIC_URL=https://vogelassessoria.com
+  ALLOWED_ORIGINS=https://vogelassessoria.com,https://www.vogelassessoria.com,https://*.vercel.app
+  DATABASE_URL=⟨montada no passo 3⟩
+  JWT_SECRET=⟨96 caracteres hexadecimais aleatórios gerados por você⟩
+  ADMIN_NAME=⟨nome⟩
+  ADMIN_EMAIL=⟨email⟩
+  ADMIN_PASSWORD=⟨senha forte gerada por você, mínimo 16 caracteres⟩
+  TURNSTILE_SITE_KEY=⟨pedir ao usuário⟩
+  TURNSTILE_SECRET_KEY=⟨pedir ao usuário⟩
+  JOB_TITLE=Auxiliar Administrativo
+  MAX_UPLOAD_MB=10
+  (PUBLIC_URL é o site da Vercel: é usado nos links do teste DISC enviados aos candidatos.
+   ALLOWED_ORIGINS libera o CORS só para o site e para os previews da Vercel.
+   Opcionais: DB_SSL=true se o banco exigir SSL; DB_AUTO_CREATE=false para não criar o banco.)
 
 PASSO A PASSO
 
 1) Reconhecimento (somente leitura)
-   - Liste as ferramentas do MCP disponíveis. Depois liste os projetos e encontre o projeto informado.
-   - Liste os serviços desse projeto (applications, compose, databases). Anote nome, appName e status.
-   - Descubra também se algum serviço JÁ atende o domínio público (por exemplo, o site estático
-     atual). Anote qual é. Não altere nada ainda.
+   - Liste as ferramentas do MCP. Depois liste os projetos e abra o projeto informado.
+   - Liste os serviços do projeto (applications, compose, databases), com nome, appName e status.
+   - Verifique se já existe algum serviço usando o domínio rh.vogelassessoria.com.
 
-2) Inspecionar o banco (um serviço "compose" dentro do projeto)
-   - Abra o compose do banco e leia o docker-compose YAML e as variáveis de ambiente dele.
-   - Identifique:
+2) Inspecionar o banco (compose dentro do projeto)
+   - Leia o docker-compose YAML e as variáveis/.env do compose. Identifique:
      a) o motor e a versão (postgres, mysql ou mariadb);
-     b) o nome do serviço do banco dentro do YAML (ex.: "db", "postgres");
+     b) o nome do serviço do banco no YAML;
      c) o usuário, a senha e o banco padrão (POSTGRES_USER/POSTGRES_PASSWORD/POSTGRES_DB ou
-        MYSQL_ROOT_PASSWORD/MYSQL_USER/MYSQL_PASSWORD/MYSQL_DATABASE). As senhas podem estar no
-        .env do compose;
-     d) as redes (networks) do serviço do banco;
-     e) se o Dokploy usa "Isolated Deployment" nesse compose.
-   - Se o banco for um serviço do tipo "Database" do Dokploy, e não um compose: o host interno é o
-     appName do serviço, e as credenciais estão no próprio serviço.
-   - Me mostre um resumo do que encontrou, SEM exibir senhas.
+        MYSQL_ROOT_PASSWORD/MYSQL_USER/MYSQL_PASSWORD);
+     d) as redes do serviço e se o compose usa "Isolated Deployment".
+   - Se, em vez de compose, for um serviço "Database" do Dokploy: o host interno é o appName dele.
+   - Me mostre um resumo SEM exibir senhas.
 
 3) Conectividade e DATABASE_URL
-   - As aplicações do Dokploy rodam na rede overlay "dokploy-network". O container da aplicação só
-     enxerga o banco se o serviço do banco também estiver nessa rede (ou se o compose estiver em
-     "Isolated Deployment" e a aplicação puder ser ligada à mesma rede).
-   - Se o serviço do banco JÁ estiver em "dokploy-network": o host é o nome do container. Em compose
-     do Dokploy normalmente é "<appName-do-compose>-<serviço>-1"; confira no YAML ou nos detalhes do
-     container. Use esse nome, e não só "db", para evitar colisão com outros projetos.
+   - As Applications do Dokploy ficam na rede overlay "dokploy-network". O banco precisa estar
+     nessa rede para ser alcançado.
+   - Se o serviço do banco JÁ estiver em "dokploy-network": o host é o nome do container
+     (geralmente "<appName-do-compose>-<serviço>-1"; confirme nos detalhes). Prefira esse nome a
+     um nome genérico como "db", para evitar colisão com outros projetos.
    - Se NÃO estiver: proponha adicionar ao serviço do banco
          networks: [dokploy-network]
      e, no fim do YAML,
          networks:
            dokploy-network:
              external: true
-     Mantenha as redes que ele já tiver. Isso exige reimplantar o compose do banco: PEÇA MINHA
-     CONFIRMAÇÃO antes de salvar e reimplantar. Os volumes de dados devem ser preservados. Nunca use
-     "down -v", nunca remova volumes e nunca troque nomes de volumes.
-   - Banco e usuário dedicados (preferível):
-       • Se você tiver uma forma de executar SQL no container do banco (terminal ou "docker exec"
-         via MCP), crie um usuário "vogel_rh" com uma senha forte gerada por você e um banco
-         "vogel_rh" pertencente a esse usuário.
-         Postgres:
-           CREATE USER vogel_rh WITH PASSWORD '…';
-           CREATE DATABASE vogel_rh OWNER vogel_rh;
-         MySQL:
-           CREATE DATABASE vogel_rh CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-           CREATE USER 'vogel_rh'@'%' IDENTIFIED BY '…';
-           GRANT ALL ON vogel_rh.* TO 'vogel_rh'@'%';
-       • Se NÃO houver como executar SQL: use o usuário administrador do compose
-         (postgres ou root) apontando para o banco "vogel_rh". A aplicação cria esse banco sozinha
-         na primeira subida. NUNCA aponte para um banco que já tenha dados de outro sistema.
-   - Monte a URL. Use percent-encoding em caracteres especiais da senha (@ : / ? # % etc.):
-       Postgres: postgres://USUARIO:SENHA@HOST:5432/vogel_rh
-       MySQL:    mysql://USUARIO:SENHA@HOST:3306/vogel_rh
+     Mantenha as redes que ele já tem. Isso exige reimplantar o compose do banco: PEÇA MINHA
+     CONFIRMAÇÃO antes. Preserve os volumes: nada de "down -v", de remover volumes ou de
+     renomear volumes.
+   - Banco e usuário dedicados (preferível): se houver como executar SQL no container do banco,
+     crie o usuário "vogel_rh" com senha forte gerada por você e o banco "vogel_rh" pertencente a ele.
+       Postgres:
+         CREATE USER vogel_rh WITH PASSWORD '…';
+         CREATE DATABASE vogel_rh OWNER vogel_rh;
+       MySQL:
+         CREATE DATABASE vogel_rh CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+         CREATE USER 'vogel_rh'@'%' IDENTIFIED BY '…';
+         GRANT ALL ON vogel_rh.* TO 'vogel_rh'@'%';
+     Se não houver como executar SQL, use o usuário administrador do compose apontando para o banco
+     "vogel_rh" (a aplicação o cria). NUNCA aponte para um banco com dados de outro sistema.
+   - URL, com percent-encoding nos caracteres especiais da senha:
+       postgres://USUARIO:SENHA@HOST:5432/vogel_rh   ou   mysql://USUARIO:SENHA@HOST:3306/vogel_rh
 
 4) Criar a aplicação
-   - No mesmo projeto, crie uma Application chamada "vogel-site" (ou reaproveite o serviço que já
-     atende o domínio, se for o site estático atual deste mesmo repositório. Nesse caso troque o
-     tipo de build para Dockerfile em vez de criar outro).
-   - Fonte: GitHub, repositório MarcelFMartins/VogelAssessoria, branch informada, build path "/".
-   - Build type: Dockerfile; Dockerfile path: "Dockerfile"; Docker context path: ".".
-   - Ative o auto deploy (deploy a cada push na branch), se disponível.
-   - Variáveis de ambiente: todas as listadas acima. Gere JWT_SECRET e ADMIN_PASSWORD com
-     aleatoriedade criptográfica. Peça as duas chaves do Turnstile ao usuário. Se ele ainda não
-     tiver as chaves, deixe-as vazias (o sistema sobe em modo de teste) e avise que isso é provisório.
+   - No mesmo projeto, crie a Application "vogel-rh".
+   - Fonte: GitHub, MarcelFMartins/VogelAssessoria, branch main, build path "/".
+   - Build type: Dockerfile; Dockerfile path "Dockerfile"; Docker context ".".
+   - Ative o auto deploy a cada push, se existir.
+   - Salve todas as variáveis de ambiente listadas acima. Peça as chaves do Turnstile. Se eu ainda
+     não as tiver, deixe-as vazias: o sistema sobe em modo de teste. Avise que isso é provisório.
 
-5) Domínio e HTTPS
-   - Adicione o domínio público à aplicação: porta do container 3000, path "/", HTTPS ligado,
-     certificado Let's Encrypt. Faça o mesmo para o "www", se existir.
-   - Se o domínio estava em outro serviço (o site antigo), remova-o de lá SÓ DEPOIS de a nova
-     aplicação estar saudável (passo 6), para não derrubar o site. Peça confirmação antes de remover.
-   - Lembre o usuário de que o DNS (Cloudflare) deve apontar o domínio para o IP da VPS. Se o proxy
-     laranja da Cloudflare estiver ligado, o modo SSL deve ser "Full (strict)".
+5) Domínio
+   - Adicione rh.vogelassessoria.com à aplicação: porta 3000, path "/", HTTPS, Let's Encrypt.
+   - Lembre-me de que o registro DNS "rh" (tipo A) precisa apontar para o IP da VPS. Se o
+     certificado falhar por falta de DNS, me avise e continue o resto.
 
 6) Deploy e verificação
-   - Dispare o deploy e acompanhe os logs de build e de runtime até o fim.
-   - O log de runtime deve mostrar "[vogel] Servidor ouvindo na porta 3000 (pg|mysql2)" e
-     "Usuário master inicial criado: …". Avisos "[vogel] AVISO:" explicam configurações faltando.
-   - Se aparecer "Banco indisponível", corrija host, credenciais ou rede (passo 3) e reimplante.
-   - Verifique por HTTP:
-       https://⟨domínio⟩/api/health          → {"ok":true}
-       https://⟨domínio⟩/                     → site
-       https://⟨domínio⟩/trabalhe-conosco     → formulário com o desafio da Cloudflare
-       https://⟨domínio⟩/admin/               → tela de login
-       https://⟨domínio⟩/api/public/config    → "turnstileSiteKey" deve ser a chave real, não a de
-                                                 teste 1x00000000000000000000AA
+   - Faça o deploy e acompanhe os logs até o fim. O esperado é ver:
+       "[vogel] Servidor ouvindo na porta 3000 (pg|mysql2)"
+       "[vogel] Usuário master inicial criado: …"
+     Linhas "[vogel] AVISO:" indicam configuração faltando.
+     Se aparecer "Banco indisponível", revise host, credenciais e rede (passo 3) e reimplante.
+   - Teste:
+       https://rh.vogelassessoria.com/api/health        → {"ok":true}
+       https://rh.vogelassessoria.com/api/public/config → turnstileTestMode false (com as chaves reais)
+       https://rh.vogelassessoria.com/admin/            → tela de login
+     E o CORS do site da Vercel:
+       curl -s -D - -o /dev/null -H "Origin: https://vogelassessoria.com" https://rh.vogelassessoria.com/api/public/config
+       → deve conter "Access-Control-Allow-Origin: https://vogelassessoria.com"
 
 7) Backup
-   - Garanta um backup diário do banco "vogel_rh" (backups do Dokploy para destino S3, se houver;
-     senão, um agendamento com pg_dump/mysqldump). Os currículos estão dentro do banco, então o
-     backup do banco cobre tudo.
+   - Configure um backup diário do banco "vogel_rh" (backups do Dokploy para destino S3, ou um
+     agendamento com pg_dump/mysqldump). Os currículos estão no banco, então esse backup cobre tudo.
 
-8) Relatório final para mim
-   - URL do site e do painel (/admin), e-mail do master, senha inicial gerada (só nesta resposta
-     final, com a recomendação de trocá-la em "Minha conta"), host interno e nome do banco usados,
-     o que foi alterado no compose do banco (se algo foi), status do health check, pendências
-     (ex.: chaves Turnstile ou DNS).
+8) Relatório final
+   - Informe:
+     • URLs: painel https://rh.vogelassessoria.com/admin e atalho https://vogelassessoria.com/admin;
+     • e-mail do master e senha inicial gerada (só nesta mensagem final; recomende trocar em
+       "Minha conta");
+     • host e banco usados, sem a senha;
+     • o que mudou no compose do banco, se mudou algo;
+     • resultado dos testes;
+     • pendências (DNS, chaves do Turnstile).
 
 REGRAS DE SEGURANÇA
-- Nada destrutivo sem a minha confirmação explícita: não apague serviços, bancos, volumes ou
-  domínios, e não reimplante o compose do banco sem eu aprovar.
+- Nada destrutivo sem minha confirmação explícita: não apague serviços, bancos, volumes ou domínios,
+  e não reimplante o compose do banco sem eu aprovar.
 - Não exiba senhas nem a DATABASE_URL completa nos resumos intermediários.
-- Não use o mesmo banco de outro sistema. As tabelas desta aplicação se chamam users, candidates,
-  files, notes e activity, nomes que podem colidir. Use sempre um banco próprio, "vogel_rh".
-- Se algo divergir deste roteiro (outra versão do Dokploy, ferramentas com outros nomes), adapte-se
-  usando as ferramentas equivalentes e me explique a decisão.
+- Use sempre um banco próprio ("vogel_rh"). As tabelas users, candidates, files, notes e activity
+  podem colidir com outro sistema.
+- Se as ferramentas do MCP tiverem outros nomes ou a versão do Dokploy for diferente, use as
+  equivalentes e explique a decisão.
 ```
-
----
 
 ## Depois do deploy
 
-- **Usuários**: entre em `/admin` → **Usuários** para criar os outros acessos. Todos são master.
-- **Turnstile**: em dash.cloudflare.com, vá em **Turnstile → Add widget**. Hostname é o seu domínio, e o modo *Managed*. Copie a Site Key e a Secret Key para as variáveis da aplicação e reimplante.
-- **Atualizações**: com o auto deploy ligado, cada push na branch publica sozinho. Sem ele, clique em *Deploy* no Dokploy.
-- **Senha esquecida**: no terminal do container rode `cd server && npm run create-admin -- "Nome" email@dominio "nova-senha"`. O comando cria ou redefine o usuário.
+- **Testar o fluxo**: abra `https://vogelassessoria.com/trabalhe-conosco`, envie uma candidatura de teste e veja-a aparecer no painel.
+- **Usuários**: em `/admin` → **Usuários** você cria os outros acessos. Todos são master.
+- **Senha esquecida**: no terminal do container rode `cd server && npm run create-admin -- "Nome" email@dominio "nova-senha"`.
+- **Atualizações**: um push na `main` publica o site na Vercel e, com o auto deploy ligado, o backend no Dokploy.

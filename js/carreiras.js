@@ -6,7 +6,10 @@
   'use strict';
 
   var DISC = window.VogelDISC;
+  // API: a meta "vogel-api" aponta para o backend (Dokploy) quando o site está na Vercel.
+  // Em localhost, ou quando a própria API serve esta página, usa o mesmo domínio.
   var API = (document.querySelector('meta[name="vogel-api"]')?.content || '').replace(/\/+$/, '');
+  if (API && (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || API === location.origin)) API = '';
   var STORE_KEY = 'vogel_disc_v1';
   var TOTAL = DISC.QUESTIONS.length;
   var MAX_MB = 10;

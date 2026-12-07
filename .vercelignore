@@ -1,0 +1,8 @@
+# A Vercel publica só o site estático. Backend e painel rodam no Dokploy (rh.vogelassessoria.com).
+server
+admin
+Dockerfile
+docker-compose.yml
+.dockerignore
+.env.example
+*.md

@@ -20,12 +20,18 @@ app.use(helmet({
 }));
 app.use(compression());
 
-// CORS opcional — somente se o site estático estiver hospedado em outro domínio
+// CORS opcional — somente se o site estático estiver hospedado em outro domínio (ex.: Vercel).
+// ALLOWED_ORIGINS aceita origens exatas e curingas de subdomínio: https://*.vercel.app
+const originPatterns = config.allowedOrigins.map(o => o.includes('*')
+  ? new RegExp('^' + o.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[a-z0-9-]+') + '$', 'i')
+  : o.toLowerCase());
+const originAllowed = origin => originPatterns.some(p => typeof p === 'string' ? p === origin.toLowerCase() : p.test(origin));
 if (config.allowedOrigins.length) {
   app.use('/api/public', (req, res, next) => {
     const origin = req.get('origin');
-    if (origin && config.allowedOrigins.includes(origin)) {
-      res.set({ 'Access-Control-Allow-Origin': origin, Vary: 'Origin', 'Access-Control-Allow-Methods': 'GET,POST', 'Access-Control-Allow-Headers': 'Content-Type' });
+    res.vary('Origin');
+    if (origin && originAllowed(origin)) {
+      res.set({ 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET,POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600' });
     }
     if (req.method === 'OPTIONS') return res.sendStatus(204);
     next();

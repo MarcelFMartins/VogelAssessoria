@@ -289,6 +289,8 @@ table.tbl { width: 100%; border-collapse: collapse; }
 .tbl tbody tr.click:hover { background: #f8fafd; }
 .tbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tbl.compact td, .tbl.compact th { padding: .5rem .75rem; }
+.tbl.tight td, .tbl.tight th { padding: .5rem .45rem; }
+.tbl.tight td:first-child, .tbl.tight th:first-child { padding-left: .1rem; }
 .cand-cell { display: flex; align-items: center; gap: .7rem; min-width: 0; }
 .cand-cell strong { display: block; color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
 .cand-cell > div > span { display: block; font-size: .78rem; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }

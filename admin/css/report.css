@@ -168,5 +168,7 @@ table.rt { width: 100%; border-collapse: collapse; font-size: .84rem; }
   .page-break { break-before: page; }
   .tw { overflow: visible; }
   a { text-decoration: none; }
-  .devolutiva .r-sec { margin-top: 4mm; }
+  .devolutiva .r-sec { margin-top: 3.5mm; }
+  .devolutiva ul.dots li { margin: .25rem 0; }
+  .devolutiva .r-foot { margin-top: 4mm; padding-top: 2mm; break-inside: avoid; }
 }

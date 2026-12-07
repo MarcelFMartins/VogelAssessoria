@@ -106,7 +106,7 @@
 .tc-error:empty { display: none; }
 
 /* Dropzone */
-.tc-drop {
+.tc-drop, .tc-field label.tc-drop {
   text-transform: none; letter-spacing: 0; font-weight: 400;
   position: relative;
   display: block;

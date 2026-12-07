@@ -577,7 +577,7 @@
         '<div><h4 class="small" style="color:#b4672f;margin-bottom:.4rem">A INVESTIGAR</h4><ul style="margin:0;padding-left:1.1rem">' + an.investigate.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div></div>') +
       '</div>' +
       '<div class="stack">' +
-      card('Comparação com os candidatos', an.poolSize ? '<div class="table-wrap"><table class="tbl compact"><thead><tr><th>Dimensão</th><th class="num">Cand.</th><th class="num">Média</th><th class="num">Percentil</th></tr></thead><tbody>' + percRows + '</tbody></table></div>' +
+      card('Comparação com os candidatos', an.poolSize ? '<div class="table-wrap"><table class="tbl compact tight"><thead><tr><th>Dimensão</th><th class="num">Cand.</th><th class="num">Média</th><th class="num" title="Percentil">Pctl.</th></tr></thead><tbody>' + percRows + '</tbody></table></div>' +
         '<p class="small faint mt-1">Percentil: % dos demais candidatos com valor menor na dimensão.</p>' +
         '<div class="mt-2"><span class="label">Mais parecidos</span><div class="stack mt-1" style="gap:.35rem">' + an.peers.slice(0, 3).map(function (p) {
           return '<a class="row" style="flex-wrap:nowrap;text-decoration:none;color:inherit" href="#/candidatos/' + p.id + '"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.name) + '</span><span class="profile-chip">' + esc(p.profile) + '</span><strong class="nowrap">' + D.fmtPct(p.similarity, 1) + '</strong></a>';

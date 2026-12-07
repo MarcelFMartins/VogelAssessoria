@@ -16,21 +16,78 @@
   /* ═══ AUTENTICAÇÃO ═══ */
   window.VogelApp = { onUnauthorized: function () { showLogin(); } };
 
+  var REMEMBER_KEY = 'vogel_admin_email';
+
   function showLogin() {
     $('#app').hidden = true;
     $('#login').hidden = false;
-    setTimeout(function () { $('#l-email').focus(); }, 50);
+    var saved = '';
+    try { saved = localStorage.getItem(REMEMBER_KEY) || ''; } catch (e) {}
+    if (saved && !$('#l-email').value) $('#l-email').value = saved;
+    $('#l-remember').checked = Boolean(saved);
+    setPassVisible(false);
+    setTimeout(function () { ($('#l-email').value ? $('#l-pass') : $('#l-email')).focus(); }, 50);
+  }
+
+  /* Mostrar / ocultar senha */
+  function setPassVisible(on) {
+    var input = $('#l-pass'), btn = $('#l-pass-toggle');
+    input.type = on ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Ocultar senha' : 'Mostrar senha');
+    btn.title = on ? 'Ocultar senha' : 'Mostrar senha';
+  }
+  $('#l-pass-toggle').addEventListener('click', function () {
+    var input = $('#l-pass');
+    var pos = input.selectionStart;
+    setPassVisible(input.type === 'password');
+    input.focus();
+    try { input.setSelectionRange(pos, pos); } catch (e) {}
+  });
+
+  /* Aviso de Caps Lock */
+  function capsCheck(e) {
+    if (e.getModifierState) $('#l-caps').hidden = !e.getModifierState('CapsLock');
+  }
+  $('#l-pass').addEventListener('keydown', capsCheck);
+  $('#l-pass').addEventListener('keyup', capsCheck);
+  $('#l-pass').addEventListener('blur', function () { $('#l-caps').hidden = true; });
+
+  ['#l-email', '#l-pass'].forEach(function (sel) {
+    $(sel).addEventListener('input', function () { $(sel).removeAttribute('aria-invalid'); $('#login-error').textContent = ''; });
+  });
+
+  function loginFail(msg, field) {
+    $('#login-error').textContent = msg;
+    if (field) { $(field).setAttribute('aria-invalid', 'true'); $(field).focus(); }
+    var card = $('#login-form');
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
   }
 
   $('#login-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var btn = $('#login-form button');
-    btn.disabled = true;
+    var email = $('#l-email').value.trim(), pass = $('#l-pass').value;
     $('#login-error').textContent = '';
-    api('/auth/login', { method: 'POST', body: { email: $('#l-email').value, password: $('#l-pass').value }, allow401: true })
-      .then(function () { $('#l-pass').value = ''; return boot(); })
-      .catch(function (err) { $('#login-error').textContent = err.message; })
-      .then(function () { btn.disabled = false; });
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return loginFail('Informe um e-mail válido.', '#l-email');
+    if (!pass) return loginFail('Informe sua senha.', '#l-pass');
+    var btn = $('#login-submit');
+    btn.classList.add('loading'); btn.disabled = true;
+    btn.querySelector('.lbl').textContent = 'Entrando…';
+    api('/auth/login', { method: 'POST', body: { email: email, password: pass }, allow401: true })
+      .then(function () {
+        try {
+          if ($('#l-remember').checked) localStorage.setItem(REMEMBER_KEY, email);
+          else localStorage.removeItem(REMEMBER_KEY);
+        } catch (err) {}
+        $('#l-pass').value = '';
+        setPassVisible(false);
+        return boot();
+      })
+      .catch(function (err) { $('#l-pass').select(); loginFail(err.message, '#l-pass'); })
+      .then(function () {
+        btn.classList.remove('loading'); btn.disabled = false;
+        btn.querySelector('.lbl').textContent = 'Entrar';
+      });
   });
 
   function boot() {

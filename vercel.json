@@ -1,8 +1,8 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/admin", "destination": "https://rh.vogelassessoria.com/admin/", "permanent": false },
-    { "source": "/admin/:path*", "destination": "https://rh.vogelassessoria.com/admin/:path*", "permanent": false }
+    { "source": "/admin", "destination": "https://rh.vogelassessoriacontabil.com/admin/", "permanent": false },
+    { "source": "/admin/:path*", "destination": "https://rh.vogelassessoriacontabil.com/admin/:path*", "permanent": false }
   ],
   "headers": [
     {

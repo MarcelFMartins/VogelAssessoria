@@ -3,12 +3,12 @@
 ## Arquitetura
 
 ```
-Vercel  (vogelassessoria.com, branch main)
+Vercel  (vogelassessoriacontabil.com, branch main)
  ├─ /                    site institucional (estático)
- ├─ /trabalhe-conosco    formulário + teste DISC → chama a API em rh.vogelassessoria.com (CORS)
- └─ /admin               redireciona para https://rh.vogelassessoria.com/admin/
+ ├─ /trabalhe-conosco    formulário + teste DISC → chama a API em rh.vogelassessoriacontabil.com (CORS)
+ └─ /admin               redireciona para https://rh.vogelassessoriacontabil.com/admin/
 
-Dokploy (rh.vogelassessoria.com, container Node a partir do Dockerfile)
+Dokploy (rh.vogelassessoriacontabil.com, container Node a partir do Dockerfile)
  ├─ /api/public/*        recebe candidaturas, currículos e respostas do DISC
  ├─ /api/admin/*         API do painel (cookie de sessão, mesmo domínio do painel)
  ├─ /admin               painel de RH + relatórios
@@ -16,12 +16,12 @@ Dokploy (rh.vogelassessoria.com, container Node a partir do Dockerfile)
 ```
 
 - **Vercel**: publica só os arquivos estáticos. O `.vercelignore` tira `server/`, `admin/` e os arquivos de deploy, e o `vercel.json` cuida das URLs limpas e do redirecionamento de `/admin`.
-- **Endereço da API**: o subdomínio `rh.vogelassessoria.com` está definido em dois lugares. Um é a meta `vogel-api` em `trabalhe-conosco.html`, o outro é o `vercel.json`. Se quiser outro subdomínio, troque nos dois.
+- **Endereço da API**: o subdomínio `rh.vogelassessoriacontabil.com` está definido em dois lugares. Um é a meta `vogel-api` em `trabalhe-conosco.html`, o outro é o `vercel.json`. Se quiser outro subdomínio, troque nos dois.
 
 ## O que você faz antes (fora do Dokploy)
 
 1. **DNS do subdomínio** (Cloudflare ou onde estiver o DNS): crie um registro `A` para `rh` apontando para o IP da VPS. Se usar o proxy laranja da Cloudflare, deixe o SSL em *Full (strict)*.
-2. **Cloudflare Turnstile**: em dash.cloudflare.com, vá em **Turnstile → Add widget**, modo *Managed*. Em hostnames, coloque `vogelassessoria.com`, `www.vogelassessoria.com` e `rh.vogelassessoria.com`. Guarde a Site Key e a Secret Key.
+2. **Cloudflare Turnstile**: em dash.cloudflare.com, vá em **Turnstile → Add widget**, modo *Managed*. Em hostnames, coloque `vogelassessoriacontabil.com`, `www.vogelassessoriacontabil.com` e `rh.vogelassessoriacontabil.com`. Guarde a Site Key e a Secret Key.
 3. **Vercel**: confira se a *Production Branch* do projeto é `main`. Ela já publica sozinha a cada push.
 
 ## Prompt para a IA com o MCP do Dokploy
@@ -37,8 +37,8 @@ Trabalhe de forma autônoma, mas siga as REGRAS DE SEGURANÇA do fim.
 
 DADOS
 - Repositório GitHub: MarcelFMartins/VogelAssessoria — branch: main
-- Domínio do backend (API + painel): rh.vogelassessoria.com
-- Site público (Vercel): https://vogelassessoria.com e https://www.vogelassessoria.com
+- Domínio do backend (API + painel): rh.vogelassessoriacontabil.com
+- Site público (Vercel): https://vogelassessoriacontabil.com e https://www.vogelassessoriacontabil.com
 - Projeto do Dokploy onde está o banco (um serviço compose): ⟨nome do projeto⟩
 - Primeiro usuário master do painel: nome ⟨Marcel⟩, e-mail ⟨email⟩
 - Chaves do Cloudflare Turnstile: peça para mim quando chegar o momento
@@ -56,8 +56,8 @@ VARIÁVEIS DE AMBIENTE DA APLICAÇÃO
   NODE_ENV=production
   PORT=3000
   TRUST_PROXY=1
-  PUBLIC_URL=https://vogelassessoria.com
-  ALLOWED_ORIGINS=https://vogelassessoria.com,https://www.vogelassessoria.com,https://*.vercel.app
+  PUBLIC_URL=https://vogelassessoriacontabil.com
+  ALLOWED_ORIGINS=https://vogelassessoriacontabil.com,https://www.vogelassessoriacontabil.com,https://*.vercel.app
   DATABASE_URL=⟨montada no passo 3⟩
   JWT_SECRET=⟨96 caracteres hexadecimais aleatórios gerados por você⟩
   ADMIN_NAME=⟨nome⟩
@@ -76,7 +76,7 @@ PASSO A PASSO
 1) Reconhecimento (somente leitura)
    - Liste as ferramentas do MCP. Depois liste os projetos e abra o projeto informado.
    - Liste os serviços do projeto (applications, compose, databases), com nome, appName e status.
-   - Verifique se já existe algum serviço usando o domínio rh.vogelassessoria.com.
+   - Verifique se já existe algum serviço usando o domínio rh.vogelassessoriacontabil.com.
 
 2) Inspecionar o banco (compose dentro do projeto)
    - Leia o docker-compose YAML e as variáveis/.env do compose. Identifique:
@@ -126,7 +126,7 @@ PASSO A PASSO
      não as tiver, deixe-as vazias: o sistema sobe em modo de teste. Avise que isso é provisório.
 
 5) Domínio
-   - Adicione rh.vogelassessoria.com à aplicação: porta 3000, path "/", HTTPS, Let's Encrypt.
+   - Adicione rh.vogelassessoriacontabil.com à aplicação: porta 3000, path "/", HTTPS, Let's Encrypt.
    - Lembre-me de que o registro DNS "rh" (tipo A) precisa apontar para o IP da VPS. Se o
      certificado falhar por falta de DNS, me avise e continue o resto.
 
@@ -137,12 +137,12 @@ PASSO A PASSO
      Linhas "[vogel] AVISO:" indicam configuração faltando.
      Se aparecer "Banco indisponível", revise host, credenciais e rede (passo 3) e reimplante.
    - Teste:
-       https://rh.vogelassessoria.com/api/health        → {"ok":true}
-       https://rh.vogelassessoria.com/api/public/config → turnstileTestMode false (com as chaves reais)
-       https://rh.vogelassessoria.com/admin/            → tela de login
+       https://rh.vogelassessoriacontabil.com/api/health        → {"ok":true}
+       https://rh.vogelassessoriacontabil.com/api/public/config → turnstileTestMode false (com as chaves reais)
+       https://rh.vogelassessoriacontabil.com/admin/            → tela de login
      E o CORS do site da Vercel:
-       curl -s -D - -o /dev/null -H "Origin: https://vogelassessoria.com" https://rh.vogelassessoria.com/api/public/config
-       → deve conter "Access-Control-Allow-Origin: https://vogelassessoria.com"
+       curl -s -D - -o /dev/null -H "Origin: https://vogelassessoriacontabil.com" https://rh.vogelassessoriacontabil.com/api/public/config
+       → deve conter "Access-Control-Allow-Origin: https://vogelassessoriacontabil.com"
 
 7) Backup
    - Configure um backup diário do banco "vogel_rh" (backups do Dokploy para destino S3, ou um
@@ -150,7 +150,7 @@ PASSO A PASSO
 
 8) Relatório final
    - Informe:
-     • URLs: painel https://rh.vogelassessoria.com/admin e atalho https://vogelassessoria.com/admin;
+     • URLs: painel https://rh.vogelassessoriacontabil.com/admin e atalho https://vogelassessoriacontabil.com/admin;
      • e-mail do master e senha inicial gerada (só nesta mensagem final; recomende trocar em
        "Minha conta");
      • host e banco usados, sem a senha;
@@ -170,7 +170,7 @@ REGRAS DE SEGURANÇA
 
 ## Depois do deploy
 
-- **Testar o fluxo**: abra `https://vogelassessoria.com/trabalhe-conosco`, envie uma candidatura de teste e veja-a aparecer no painel.
+- **Testar o fluxo**: abra `https://vogelassessoriacontabil.com/trabalhe-conosco`, envie uma candidatura de teste e veja-a aparecer no painel.
 - **Usuários**: em `/admin` → **Usuários** você cria os outros acessos. Todos são master.
 - **Senha esquecida**: no terminal do container rode `cd server && npm run create-admin -- "Nome" email@dominio "nova-senha"`.
 - **Atualizações**: um push na `main` publica o site na Vercel e, com o auto deploy ligado, o backend no Dokploy.

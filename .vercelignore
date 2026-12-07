@@ -1,4 +1,4 @@
-# A Vercel publica só o site estático. Backend e painel rodam no Dokploy (rh.vogelassessoria.com).
+# A Vercel publica só o site estático. Backend e painel rodam no Dokploy (rh.vogelassessoriacontabil.com).
 server
 admin
 Dockerfile
